@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { storageKey } from '@/shared/infrastructure/storage-key';
 import { createBook, startReading } from '../domain/book/book';
 import { createLocalStorageBookRepository } from './local-storage-book-repository';
 
+const KEY = storageKey('reading.books');
 const book = createBook({ id: 'b1', title: 'Aura', author: 'Carlos Fuentes', addedAt: 1 });
 
 describe('repositorio en localStorage', () => {
@@ -23,9 +25,9 @@ describe('repositorio en localStorage', () => {
   it.each(['{no es json', '{}', '[{"id":"b1","status":"reading"}]'])(
     'no pisa datos ilegibles: %s',
     async (corrupted) => {
-      localStorage.setItem('reading.books', corrupted);
+      localStorage.setItem(KEY, corrupted);
       await expect(createLocalStorageBookRepository().save(book)).rejects.toThrow();
-      expect(localStorage.getItem('reading.books')).toBe(corrupted);
+      expect(localStorage.getItem(KEY)).toBe(corrupted);
     },
   );
 });
