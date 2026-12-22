@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call: # deploy.yml corre estas mismas verificaciones antes de publicar
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Las mismas de scripts/check.mjs
+        check: ['format:check', lint, typecheck, 'test:cov', 'tasks:check', build]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.check }}
+
+  # Un solo nombre que exigir en la protección de `main`, aunque cambie la lista de arriba.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.check.result }}" = success
