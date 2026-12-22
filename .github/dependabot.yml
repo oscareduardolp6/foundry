@@ -12,6 +12,9 @@ updates:
       # typescript-eslint todavía no admite TypeScript 6.1 ni 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Los tipos van con la versión de Node de .nvmrc: se suben juntos, a mano.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
