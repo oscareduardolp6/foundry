@@ -59,6 +59,8 @@ El usuario toca **Empezar** en un libro:
 
 **Ante datos ilegibles, fallar.** Un repositorio que devuelve una lista vacía cuando no entiende lo guardado provoca que el siguiente guardado borre todo.
 
+**Llaves de almacenamiento con el nombre de la app.** El navegador comparte `localStorage` e IndexedDB entre todo lo que se publica en un mismo dominio, como varios proyectos de GitHub Pages. `storageKey` antepone el `name` de `package.json`. Cambiar ese nombre con la app ya en uso deja de encontrar los datos guardados.
+
 ## Cuándo no hace falta tanto
 
 Una capa existe cuando tiene algo adentro. Un módulo de solo lectura puede no tener `infrastructure`, y un cálculo que usa un solo componente puede quedarse junto a él. Lo que no se negocia es la dirección de las dependencias.

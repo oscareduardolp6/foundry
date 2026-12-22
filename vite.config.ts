@@ -9,7 +9,7 @@ export default defineConfig({
   // `VITE_BASE=/mi-repo/` al publicar en GitHub Pages; en local, la raíz.
   base: process.env.VITE_BASE ?? '/',
   // El nombre de la app vive solo en `displayName` de package.json.
-  define: { __APP_NAME__: JSON.stringify(pkg.displayName) },
+  define: { __APP_NAME__: JSON.stringify(pkg.displayName), __APP_ID__: JSON.stringify(pkg.name) },
   plugins: [
     react(),
     tailwindcss(),

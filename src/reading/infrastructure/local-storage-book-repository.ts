@@ -1,7 +1,8 @@
+import { storageKey } from '@/shared/infrastructure/storage-key';
 import type { Book } from '../domain/book/book';
 import type { BookRepository } from '../domain/book/book-repository';
 
-const KEY = 'reading.books';
+const KEY = storageKey('reading.books');
 
 const isText = (value: unknown): value is string => typeof value === 'string';
 const isInstant = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);

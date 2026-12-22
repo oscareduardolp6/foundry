@@ -29,6 +29,7 @@ Toda carpeta de `src/` que no sea `app`, `shared` o `test` es un módulo de domi
 6. El dominio y los casos de uso no leen reloj, azar ni navegador: entran por puertos.
 7. TypeScript idiomático: `async/await`, uniones discriminadas y funciones. Sin fp-ts ni contenedores de inyección. La única clase es `DomainError`.
 8. Lo guardado por versiones anteriores puede no tener campos nuevos: el adaptador los completa al leer. Si no entiende los datos, falla; nunca devuelve vacío, porque el siguiente guardado los pisaría.
+9. Toda llave de almacenamiento local pasa por `storageKey` (`src/shared/infrastructure/storage-key.ts`): las apps del mismo dominio comparten `localStorage`.
 
 No aflojes una regla de `eslint.config.js` para que algo pase: si estorba, plantéalo.
 
